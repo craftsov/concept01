@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интернет-журнал Name</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .top-banner {
+            background: linear-gradient(90deg, #4A90E2 0%, #67B5E8 100%);
+            color: white;
+            padding: 10px 0;
+            overflow: hidden;
+        }
+
+        .banner-text {
+            white-space: nowrap;
+            animation: scroll 30s linear infinite;
+            display: inline-block;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        header {
+            background: #2c2c2c;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: -2px;
+            flex-shrink: 0;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+            margin-left: 35px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 50px 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: #3d3d3d;
+            color: white;
+            font-size: 15px;
+        }
+
+        .search-bar input::placeholder {
+            color: #999;
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+            margin-left: auto;
+            padding-left: 0;
+            margin-right: 120px;
+        }
+
+        .lang-btn, .menu-btn {
+            background: #3d3d3d;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .main-content {
+            flex: 1;
+            max-width: 680px;
+        }
+
+        .site-title {
+            margin-bottom: 5px;
+        }
+
+        .site-title h1 {
+            font-size: 28px;
+            color: #2c2c2c;
+            margin-bottom: 5px;
+        }
+
+        .site-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .ad-banner {
+            background: linear-gradient(135deg, #E8B4D4 0%, #A8A4D9 100%);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            padding: 40px;
+            text-align: center;
+            color: #4A4A8A;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .ad-banner:hover {
+            transform: translateY(-2px);
+        }
+
+        .ad-banner h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .ad-banner p {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .article {
+            background: white;
+            border-radius: 10px;
+            overflow: visible;
+            margin-bottom: 50px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-bottom: none;
+            padding: 30px;
+        }
+
+        .article-image {
+            width: 100%;
+            height: auto;
+            min-height: 500px;
+            background: linear-gradient(135deg, #9D6B53 0%, #C4825E 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0px;
+            margin-bottom: 25px;
+            margin-left: -30px;
+            margin-right: -30px;
+            margin-top: 15px;
+            width: calc(100% + 60px);
+        }
+
+        .article-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            text-decoration: none;
+            display: block;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .article-title:hover {
+            color: #FF9B42;
+            text-decoration: underline;
+        }
+
+        .article-excerpt {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 15px;
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: #FF9B42;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        .article-reactions {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .reaction-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 8px 14px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 20px;
+        }
+
+        .reaction-btn:hover {
+            background: #e0e0e0;
+            transform: scale(1.05);
+        }
+
+        .reaction-count {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .load-more-section {
+            text-align: center;
+            margin: 40px 0 60px;
+        }
+
+        .load-more-btn {
+            padding: 15px 40px;
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .load-more-btn:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+        }
+
+        .page-numbers {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .page-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .page-number:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+        }
+
+        .page-number.active {
+            background: #2c2c2c;
+            color: white;
+            border-color: #2c2c2c;
+        }
+
+        .page-info {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .related-posts {
+            margin-top: 60px;
+            margin-left: 0px;
+            width: calc(100% + 400px);
+            max-width: none;
+        }
+
+        .related-posts h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+            padding-left: 40px;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+            padding: 0 40px;
+        }
+
+        .post-card {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .post-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .post-card-title {
+            font-size: 15px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .post-card-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .newsletter {
+            background: #2c2c2c;
+            border-radius: 10px;
+            padding: 40px 50px;
+            margin: 40px;
+            width: calc(93%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            max-width: none;
+        }
+
+        .newsletter-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .newsletter-text h3 {
+            font-size: 26px;
+            color: white;
+            margin-bottom: 10px;
+            line-height: 1.3;
+margin-left: -40px;  
+        }
+
+        .newsletter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .newsletter-checkbox input[type="checkbox"] {
+            width: 24px;
+            height: 20px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 8px;
+ }
+        
+        .newsletter-checkbox input[type="checkbox"]:checked {
+            accent-color: #FF9B42;
+        
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .newsletter-form input {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #3d3d3d;
+            color: white;
+            font-size: 15px;
+            min-width: 240px;
+        }
+
+        .newsletter-form input::placeholder {
+            color: #999;
+        }
+
+        .newsletter-form button {
+            padding: 14px 30px;
+            background: white;
+            color: #2c2c2c;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            padding: 14px 30px;
+    background: white;
+    color: #2c2c2c;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.newsletter-form button:hover {
+    background: #FF9B42;
+    color: white;
+}
+        }
+
+
+
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            align-self: flex-start;
+        }
+
+        .sidebar-banner-sticky {position: sticky;
+            top: 20px;
+            margin-top: 20px;
+
+        }
+
+        .sidebar-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .sidebar-links {
+            list-style: none;
+        }
+
+        .sidebar-links li {
+            margin-bottom: 12px;
+        }
+
+        .sidebar-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .sidebar-links a:hover {
+            color: #FF9B42;
+        }
+
+        .sidebar-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        footer {
+            background: #e8e8e8;
+            padding: 30px 0;
+            margin-top: 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .footer-links {
+    display: flex;
+    gap: 10px;
+        }
+
+        .footer-links {
+    display: flex;
+    gap: 10px;
+    margin-right: 450px;
+
+}
+.footer-links a:visited {
+            color: #333;
+}
+        .footer-bottom {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .footer-icon {
+            width: 40px;
+            height: 40px;
+            color: #666;
+            flex-shrink: 0;
+        }
+
+        .footer-text {
+            flex: 1;
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1px;
+        }
+
+        .footer-disclaimer {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .sidebar-columns {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .posts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .newsletter {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .newsletter-form input {
+                width: 100%;
+            }
+
+
+        }
+    </style>
+</head>
+<body>
+    <div class="top-banner">
+        <div class="banner-text">
+            Создавать это круто! &nbsp;&nbsp;&nbsp; Создавать это круто! &nbsp;&nbsp;&nbsp; Создавать это круто! &nbsp;&nbsp;&nbsp; Создавать это круто! &nbsp;&nbsp;&nbsp; Создавать это круто! &nbsp;&nbsp;&nbsp; Создавать это круто! &nbsp;&nbsp;&nbsp; Создавать это круто! &nbsp;&nbsp;&nbsp; Создавать это круто!
+        </div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">logo</a>
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск...">
+                <button>🔍</button>
+            </div>
+            <div class="header-buttons">
+                <button class="lang-btn">RU</button>
+                <button class="menu-btn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main class="main-content">
+            <div class="site-title">
+                <h1>Интернет - журнал Name</h1>
+                <p class="site-description">Актуальные мнения, взгляды, обзоры, события, новости в фотографиях</p>
+            </div>
+
+            <a href="#" class="ad-banner">
+                <h2>Fă doar un click</h2>
+                <p>și verifică simptomele legate de<br>afecțiunile glandei tiroide</p>
+                <span style="font-weight: 600;">www.tiroida.md</span>
+            </a>
+
+            <article class="article">
+                <a href="#" class="article-title">«Птички-коко» — выставка художника Дану Морарь <span style="color: #999; font-weight: 400;">/ Искусство</span></a>
+                <p class="article-excerpt">«Птички-коко» — новый проект художника Дану Морарь, посвящённый любимому городу. Через скульптуры, наброски и коллажи из дерева, фарфора, пластика и выдувного стекла Сергей вновь рассказывает небольшие истории о любимом городе — живые, тёплые и полные тонкой лирики.</p>
+                <div class="article-meta">
+                    <span>📅 18.08.2015</span>
+                    <span>👁 5684</span>
+                    <span>✍ Danu Morari</span>
+                </div>
+                <a href="#">
+                    <div class="article-image">
+                        <div style="width: 200px; height: 200px; background: #E8C299; border-radius: 50% 0 50% 50%; transform: rotate(-20deg);"></div>
+                    </div>
+                </a>
+                <a href="#" class="read-more">Смотреть дольше ▸</a>
+                <div class="article-reactions">
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        ⭐ <span class="reaction-count">0</span>
+                    </button>
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        🔥 <span class="reaction-count">2</span>
+                    </button>
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        ❤️ <span class="reaction-count">0</span>
+                    </button>
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        😎 <span class="reaction-count">1</span>
+                    </button>
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        😢 <span class="reaction-count">0</span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="article">
+                <a href="#" class="article-title">Аманда Сейфрид: сюрреалистичный стиль в журнале WWW Magazine <span style="color: #999; font-weight: 400;">/ Fashion Photo</span></a>
+                <p class="article-excerpt">Аманда Сейфрид демонстрирует смелые образы высокой моды для фотосессии в журнале WWW Magazine, построенной на эстетике сюрреализма и театральной драмы. Съёмка сочетает выразительные силуэты, нестандартные фактуры и художественные декорации.</p>
+                <div class="article-meta">
+                    <span>📅 28.12.2025</span>
+                    <span>👁 4523</span>
+                    <span>✍ Редакция</span>
+                </div>
+                <a href="#">
+                    <div class="article-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div style="width: 150px; height: 150px; background: rgba(255,255,255,0.3); border-radius: 50%;"></div>
+                    </div>
+                </a>
+                <a href="#" class="read-more">Смотреть дольше ▸</a>
+                <div class="article-reactions">
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        🔥 <span class="reaction-count">5</span>
+                    </button>
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        ❤️ <span class="reaction-count">12</span>
+                    </button>
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        😎 <span class="reaction-count">3</span>
+                    </button>
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        😢 <span class="reaction-count">0</span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="article">
+                <a href="#" class="article-title">Архитектурный перфекционизм от Рока Изерна <span style="color: #999; font-weight: 400;">/ Architecture</span></a>
+                <p class="article-excerpt">Рок Изерн — архитектор и фотограф из Барселоны. В своих фотографиях он демонстрирует архитектуру своего родного города с другого, непривычного для нас ракурса: акцент на узоры и симметрию, направление объектива снизу вверх.</p>
+                <div class="article-meta">
+                    <span>📅 13.04.2020</span>
+                    <span>👁 3891</span>
+                    <span>✍ Редакция</span>
+                </div>
+                <a href="#">
+                    <div class="article-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div style="width: 180px; height: 180px; background: rgba(255,255,255,0.2); border-radius: 20px; transform: rotate(45deg);"></div>
+                    </div>
+                </a>
+                <a href="#" class="read-more">Смотреть дольше ▸</a>
+                <div class="article-reactions">
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        🔥 <span class="reaction-count">8</span>
+                    </button>
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        ❤️ <span class="reaction-count">6</span>
+                    </button>
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        😎 <span class="reaction-count">4</span>
+                    </button>
+                    <button class="reaction-btn" onclick="this.querySelector('.reaction-count').textContent = parseInt(this.querySelector('.reaction-count').textContent) + 1">
+                        😢 <span class="reaction-count">1</span>
+                    </button>
+                </div>
+            </article>
+
+            <div class="load-more-section">
+                <button class="load-more-btn">Показать еще</button>
+                <div class="page-numbers">
+                    <a href="#" class="page-number active">1</a>
+                    <a href="#" class="page-number">2</a>
+                    <a href="#" class="page-number">3</a>
+                    <span class="page-number" style="border: none; cursor: default;">...</span>
+                    <a href="#" class="page-number">1463</a>
+                    <a href="#" class="page-number" style="border: none;">→</a>
+                </div>
+                <div class="page-info">Показано 1-20 из 29244</div>
+            </div>
+
+            <div class="related-posts">
+                <h3>Читайте также</h3>
+                <div class="posts-grid">
+                    <a href="#" class="post-card">
+                        <div class="post-card-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                        <h4 class="post-card-title">Марина Унгуряну для Brillence.md онлайн-журнала</h4>
+                        <div class="post-card-meta">
+                            <span>📅 18.08.2015</span>
+                            <span>👁 5684</span>
+                            <span>✍ Danu Morari</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="post-card">
+                        <div class="post-card-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                        <h4 class="post-card-title">Марина Унгуряну для Brillence.md онлайн-журнала</h4>
+                        <div class="post-card-meta">
+                            <span>📅 18.08.2015</span>
+                            <span>👁 5684</span>
+                            <span>✍ Danu Morari</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="post-card">
+                        <div class="post-card-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                        <h4 class="post-card-title">Марина Унгуряну для Brillence.md онлайн-журнала</h4>
+                        <div class="post-card-meta">
+                            <span>📅 18.08.2015</span>
+                            <span>👁 5684</span>
+                            <span>✍ Danu Morari</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="post-card">
+                        <div class="post-card-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                        <h4 class="post-card-title">Марина Унгуряну для Brillence.md онлайн-журнала</h4>
+                        <div class="post-card-meta">
+                            <span>📅 18.08.2015</span>
+                            <span>👁 5684</span>
+                            <span>✍ Danu Morari</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="post-card">
+                        <div class="post-card-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                        <h4 class="post-card-title">Марина Унгуряну для Brillence.md онлайн-журнала</h4>
+                        <div class="post-card-meta">
+                            <span>📅 18.08.2015</span>
+                            <span>👁 5684</span>
+                            <span>✍ Danu Morari</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="post-card">
+                        <div class="post-card-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                        <h4 class="post-card-title">Марина Унгуряну для Brillence.md онлайн-журнала</h4>
+                        <div class="post-card-meta">
+                            <span>📅 18.08.2015</span>
+                            <span>👁 5684</span>
+                            <span>✍ Danu Morari</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="post-card">
+                        <div class="post-card-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                        <h4 class="post-card-title">Марина Унгуряну для Brillence.md онлайн-журнала</h4>
+                        <div class="post-card-meta">
+                            <span>📅 18.08.2015</span>
+                            <span>👁 5684</span>
+                            <span>✍ Danu Morari</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="post-card">
+                        <div class="post-card-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                        <h4 class="post-card-title">Марина Унгуряну для Brillence.md онлайн-журнала</h4>
+                        <div class="post-card-meta">
+                            <span>📅 18.08.2015</span>
+                            <span>👁 5684</span>
+                            <span>✍ Danu Morari</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="newsletter">
+                    <div class="newsletter-content">
+                        <div class="newsletter-text">
+                            <h3>Получайте лучшие<br>статьи и обзоры первыми!</h3>
+                            <div class="newsletter-checkbox">
+                                <input type="checkbox" id="agree">
+                                <label for="agree">Даю согласие на обработку персональных данных</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Введите e-mail">
+                        <button>Подписаться на рассылку</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Разделы статей</h3>
+                <div class="sidebar-columns">
+                    <ul class="sidebar-links">
+                        <li><a href="#">Искусство</a></li>
+                        <li><a href="#">Бизнес</a></li>
+                        <li><a href="#">Интерьер</a></li>
+                        <li><a href="#">Отдых</a></li>
+                        <li><a href="#">Коктели</a></li>
+                        <li><a href="#">Родители и дети</a></li>
+                    </ul>
+                    <ul class="sidebar-links">
+                        <li><a href="#">Дизайн</a></li>
+                        <li><a href="#">Одежда</a></li>
+                        <li><a href="#">Рекламные кампании</a></li>
+                        <li><a href="#">Питание</a></li>
+                        <li><a href="#">Новинки</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Разделы обзоров</h3>
+                <div class="sidebar-columns">
+                    <ul class="sidebar-links">
+                        <li><a href="#">Духи</a></li>
+                        <li><a href="#">Матрас</a></li>
+                        <li><a href="#">Кондиционер</a></li>
+                        <li><a href="#">Клавиатура</a></li>
+                        <li><a href="#">Кастрюли</a></li>
+                        <li><a href="#">Постельное бильё</a></li>
+                    </ul>
+                    <ul class="sidebar-links">
+                        <li><a href="#">Книги</a></li>
+                        <li><a href="#">Одежда</a></li>
+                        <li><a href="#">Тостер</a></li>
+                        <li><a href="#">Кровать</a></li>
+                        <li><a href="#">Косметика</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-banner-sticky">
+                <a href="#" style="display: block; transition: transform 0.3s; cursor: pointer; text-decoration: none;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 60px 30px; text-align: center; color: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); min-height: 500px; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="font-size: 28px; margin-bottom: 20px; color: white;">Реклама</h3>
+                        <p style="font-size: 18px; margin-bottom: 15px; color: white;">Ваша реклама здесь</p>
+                        <p style="font-size: 14px; margin-bottom: 20px; color: rgba(255,255,255,0.8);">Свяжитесь с нами для размещения</p>
+                        <span style="font-weight: 600; font-size: 16px; color: white;">example.com</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+<script>
+const sidebar = document.querySelector('.sidebar');
+const relatedPosts = document.querySelector('.related-posts');
+if (sidebar && relatedPosts) {
+    const stopPoint = relatedPosts.offsetTop - 135;
+    sidebar.style.maxHeight = stopPoint + 'px';
+}
+</script>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div>© Name, 2025</div>
+                <div class="footer-links">
+                    <a href="#">Лицензированное соглашение</a>
+                    <a href="#">Правообладателям</a>
+                    <a href="#">О проекте</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                    <circle cx="8.5" cy="10.5" r="1.5"/>
+                    <circle cx="15.5" cy="10.5" r="1.5"/>
+                    <path d="M12 17.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                    <path d="M12 4l-3 3h6l-3-3zm0 16l3-3H9l3 3z"/>
+                </svg>
+                <div class="footer-text">
+                    <div class="footer-tagline">Развиваться - это весело!</div>
+                    <p class="footer-disclaimer">Использование материалов Name разрешено только с предварительного согласия правообладателей. Все права на картинки и тексты принадлежат их авторам. Сайт может содержать контент, не предназначенный для лиц младше 16 лет.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
